@@ -60,7 +60,7 @@ class sendrawdocaoai():
     def detect_language(self, text):
         text_analytics_client = TextAnalyticsClient(
             endpoint=self.mai_endpoint,
-            credential=self.token_provider
+            credential=self.defaultCreds
         )
 
         # Detect the language of the text
@@ -146,7 +146,7 @@ class sendrawdocaoai():
 
         #build Azure Open AI request
         #create client
-        aoaiclient = AzureOpenAI(azure_endpoint=self.aoai_endpoint, azure_ad_token_provider=self.token_provider, api_version="2023-12-01-preview")
+        aoaiclient = AzureOpenAI(azure_endpoint=self.aoai_endpoint, azure_ad_token_provider=self.token_provider, api_version="2024-10-01-preview")
         hasTools = False
         if (function and len(function) > 0 and code != ""):
             tools = function
